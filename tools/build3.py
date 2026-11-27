@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = os.path.join(HERE, 'src3'), os.path.join(HERE, 'neu')
 IMG = os.path.join(OUT, 'assets', 'img')
 VER = time.strftime('%Y%m%d%H%M')
-WIDTHS = (1280, 1920, 2560, 3840)
+WIDTHS = (1280, 1920, 2560, 3584)
 
 
 def breiten(name):

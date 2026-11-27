@@ -37,7 +37,7 @@
   const lecks = szenen.k1 ? JSON.parse(szenen.k1.dataset.lecks || '[]') : [];
   const gefunden = new Set();
   function pruefeLecks() {
-    if (aktiv !== 'k1' || !lecks.length || L.r < 20) return;
+    if (aktiv !== 'k1' || !lecks.length || L.r < 20) { if (linse) linse.querySelector('b').textContent = ''; return; }
     let nah = null;
     lecks.forEach((l, i) => {
       const [x, y] = bildZuSchirm(szenen.k1, l.x, l.y);
@@ -59,7 +59,7 @@
     const punkte = aktiv === 'k1' && lecks.length ? lecks : JSON.parse(sz.dataset.wander || '[{"x":55,"y":45},{"x":70,"y":55}]');
     const i = Math.floor(t / 2600) % punkte.length;
     const [x, y] = bildZuSchirm(sz, punkte[i].x, punkte[i].y);
-    L.tx = Math.min(vw - 30, Math.max(30, x)); L.ty = Math.min(vh - 30, Math.max(80, y));
+    L.tx = x; L.ty = y;
   }
 
   function tick(t) {
@@ -94,6 +94,7 @@
     const hatWaerme = szenen[k] && szenen[k].querySelector('.waerme');
     L.tr = hatWaerme && kap.dataset.linse !== 'aus' ? radius() : (kommt ? radius() * 0.5 : 0);
     if (touch && performance.now() - L.manuell > 4000) autoZiel(t);
+    if (touch) { const m = Math.min(radius(), vw / 2 - 4); L.tx = Math.min(vw - m, Math.max(m, L.tx)); L.ty = Math.min(vh - m - 40, Math.max(m + 60, L.ty)); }
     const f = reduce ? 1 : 0.14;
     L.x += (L.tx - L.x) * f; L.y += (L.ty - L.y) * f; L.r += (L.tr - L.r) * 0.12;
     root.style.setProperty('--lx', L.x.toFixed(1) + 'px');
@@ -107,7 +108,6 @@
   }
 
   /* Scroll-Film (Kapitel mit data-film) */
-  const filme = {};
   function film(kap, p) {
     const v = szenen[kap.dataset.szene]?.querySelector('video'); if (!v || !v.duration) return;
     const ziel = p * (v.duration - 0.05);

@@ -10,5 +10,5 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" || true
 T=$(git rev-parse "HEAD:neu")
 C=$(git commit-tree "$T" -m pages)
 [ ${#C} -eq 40 ] || { echo "Commit-Hash ungültig: $C"; exit 1; }
-git -c http.postBuffer=524288000 push -q -f site3 "${C}:refs/heads/gh-pages"
+git -c http.postBuffer=524288000 push -q -f site3 "${C}:refs/heads/gh-pages" "${C}:refs/heads/main"
 echo "gh-pages = $C"

@@ -19,11 +19,12 @@ if "--nur" in a:
     nur = a[i + 1].split(",")
     del a[i:i + 2]
 URL = a[0] if a else "http://localhost:4365/"
-OUT = a[1] if len(a) > 1 else "/private/tmp/claude-501/fk-check/mobil/"
+OUT = a[1] if len(a) > 1 else "/private/tmp/claude-501/-Users-eugenkelberer-Library-CloudStorage-Dropbox-FAVELAClothing-CLAUDE-Projekte-WARMHERZ/e880778a-74cc-4567-af33-e1f90571e30d/scratchpad/mobil/"
 os.makedirs(OUT, exist_ok=True)
 VPS = [(390, 844), (360, 740), (430, 932), (844, 390)]
 if nur:
     VPS = [tuple(int(x) for x in v.split("x")) for v in nur]
+SUBS = ["thermografie","heizungstausch","heizlast","ablauf","waermepumpe","foerderung","fussbodenheizung","wartung","jobs","foto-check","impressum","datenschutz"]
 CH = ["k1", "k2", "k3", "k4", "k5", "k6", "kfoerder", "k7", "k8", "k9"]
 STEPS = [0, .125, .25, .375, .5, .625, .75, .875, 1]
 
@@ -47,7 +48,7 @@ PROBE = r"""
     const fs = parseFloat(getComputedStyle(el).fontSize); if (fs < 14) out.small.push(name(el) + ' ' + fs.toFixed(1) + 'px');
     boxes.push([el, r]);
   }
-  for (const el of scope.querySelectorAll('button,a,input,select,label.shot,label.shot2,[role=radio]')) {
+  for (const el of scope.querySelectorAll('button,a,input,select,[role=radio]')) {
     const r = vis(el); if (!r) continue; if (el.type === 'hidden') continue;
     if (r.height < 44 && r.width < 200 || r.height < 30) out.tap.push(name(el) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height));
   }
@@ -77,11 +78,7 @@ for (w, h) in VPS:
         errs = []
         pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
         pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.goto(URL, wait_until="domcontentloaded")
-        try:
-            pg.wait_for_function("['fassade','raum','karriere'].every(id=>document.querySelector('#'+id+' .stage').classList.contains('has-vid'))", timeout=180000)
-        except Exception:
-            errs.append("videos nicht geladen")
+        pg.goto(URL + "index.html", wait_until="networkidle")
         pg.wait_for_timeout(800)
 
         def snap(label):
@@ -102,40 +99,20 @@ for (w, h) in VPS:
             for f in steps:
                 pg.evaluate("([id,f])=>{const s=document.getElementById(id);window.scrollTo(0,s.offsetTop+Math.max(0,s.offsetHeight-innerHeight)*f)}", [ch, f])
                 snap("%s-%03d" % (ch, int(f * 100)))
-        # Bewertungen + Footer
-        pg.evaluate("document.querySelector('.stimmen').scrollIntoView()")
+        pg.evaluate("document.querySelector('.stimmen').scrollIntoView({block:'center'})")
         snap("stimmen")
         pg.evaluate("window.scrollTo(0,document.documentElement.scrollHeight)")
         snap("footer")
-        # Menü
         pg.evaluate("window.scrollTo(0,0)")
-        pg.click(".nav-menu")
+        pg.click(".burger")
         snap("menue")
-        pg.click(".nav-menu")
-        # Termin-Modal
-        pg.evaluate("document.getElementById('m-termin').showModal()")
-        snap("modal")
-        pg.evaluate("document.getElementById('m-termin').close()")
-        # Leistungen: Streifen antippen -> Info-Karte
-        pg.evaluate("(()=>{const s=document.getElementById('leistungen');window.scrollTo(0,s.offsetTop+(s.offsetHeight-innerHeight)*.95)})()")
-        pg.wait_for_timeout(600)
-        try:
-            pg.click("#leistungen .stripe[data-i='1']", timeout=3000)
-            snap("leistungen-info")
-            pg.click("#leistungen .sheet-x", timeout=3000)
-        except Exception as e:
-            issues.setdefault("leistungen-info nicht klickbar", []).append(str(e)[:60])
-        # Bewerbungs-Tool bis zum Formular durchklicken
-        pg.evaluate("document.querySelector('#bewerben .phone').scrollIntoView({block:'center'})")
-        pg.wait_for_timeout(500)
-        for k in range(6):
-            try:
-                pg.click("#bewerben .deck-nav .yes", timeout=3000)
-            except Exception:
-                break
-            pg.wait_for_timeout(450)
-        pg.evaluate("document.querySelector('#bewerben .phone').scrollIntoView({block:'center'})")
-        snap("bewerben-formular")
+        pg.click(".menue .zu")
+        for sub in SUBS:
+            pg.goto(URL + sub + ".html", wait_until="networkidle")
+            hh = pg.evaluate("document.documentElement.scrollHeight")
+            for f in (0, .3, .6, 1):
+                pg.evaluate("f=>window.scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*f)", f)
+                snap("%s-%d" % (sub, int(f * 100)))
         b.close()
     if errs:
         issues["konsole: " + " | ".join(errs[:3])] = ["seite"]

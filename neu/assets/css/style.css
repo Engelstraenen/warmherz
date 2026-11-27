@@ -222,3 +222,29 @@ textarea{min-height:110px;resize:vertical}
 .tabelle th{font:500 12px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .tabelle td b{color:var(--or)}
 .tab-wrap{overflow-x:auto}
+@media (max-width:760px){
+  .szene[data-k=k1] img{--op:70% 50%}.szene[data-k=k3] img{--op:55% 50%}.szene[data-k=k6] img{--op:62% 50%}
+  .szene[data-k=k7] img{--op:45% 50%}.szene[data-k=k8] img{--op:50% 50%}.szene[data-k=k2] img{--op:60% 50%}.szene[data-k=k4] img{--op:35% 50%}
+  .kap .text{justify-content:flex-end;padding-bottom:90px}
+  .szene::after{background:linear-gradient(0deg,rgba(var(--bg-rgb),.92),rgba(var(--bg-rgb),.55) 45%,rgba(var(--bg-rgb),.1) 75%)}
+}
+.kap .text p.quelle,.quelle{font-size:12px;line-height:1.45;color:var(--mute)}
+.fakt b{white-space:nowrap}
+.linse b{left:50%;top:100%;margin:12px 0 0;transform:translateX(-50%);background:rgba(var(--bg-rgb),.8);padding:4px 10px;border-radius:999px;text-shadow:none}
+.linse b:empty{display:none}
+.kap .text{max-height:none}
+@media (max-height:820px) and (min-width:761px){.kap .text{gap:14px;padding-top:90px}h1{font-size:clamp(40px,6vw,84px)}.leck-liste li{padding:6px 12px}}
+/* Text fließt über der festen Bühne (lange Kapitel nie abgeschnitten) */
+.kap .text{position:relative;top:auto;min-height:100vh;padding-bottom:20vh}
+.kap#k1 .text{position:sticky;top:0;padding-bottom:40px}
+@media (max-height:820px) and (min-width:761px){.kap#k1 .text{position:relative}}
+.marke{min-height:44px}
+.wahl button{min-height:46px}
+@media (max-width:760px){
+  .skala .punkt{display:none}
+  .wb-schalter{width:44px;height:44px;font-size:11px;margin-right:-8px}
+  .quelle,.kap .text p.quelle,.mono,.countdown span,.stimme small,.schieber .tag,.kinetik small,.fotos label,.skala .lbl{font-size:14px}
+  .fotos{grid-template-columns:repeat(3,1fr)}
+  .linse b{font-size:13px;max-width:calc(var(--lr)*2);white-space:normal;text-align:center}
+  .demo-hinweis{font-size:14px;bottom:6px;left:6px;padding:4px 8px}
+}
