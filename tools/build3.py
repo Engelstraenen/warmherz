@@ -44,8 +44,8 @@ def handy(name, v):
     """Handy-Fassung: 1920 px (-m.mp4, aus 4K) vor alter 720P-Fassung (-720.mp4)."""
     for s in ('-m', '-720'):
         if os.path.exists(v.replace('.mp4', s + '.mp4')):
-            return f'assets/video/{name}{s}.mp4'
-    return f'assets/video/{name}.mp4'
+            return f'assets/video/{name}{s}.mp4?v={{{{ver}}}}'
+    return f'assets/video/{name}.mp4?v={{{{ver}}}}'
 
 
 def film(name, poster):
@@ -55,8 +55,8 @@ def film(name, poster):
     ws = breiten(poster)
     pst = f' poster="assets/img/{poster}-{ws[0]}.webp"' if ws else ''
     klein = handy(name, v)
-    return (f'<video class="foto" muted playsinline preload="auto"{pst} data-gross="assets/video/{name}.mp4" data-klein="{klein}">'
-            f'<source src="{klein}" media="(max-width: 800px)"><source src="assets/video/{name}.mp4"></video>')
+    return (f'<video class="foto" muted playsinline preload="auto"{pst} data-gross="assets/video/{name}.mp4?v={{{{ver}}}}" data-klein="{klein}">'
+            f'<source src="{klein}" media="(max-width: 800px)"><source src="assets/video/{name}.mp4?v={{{{ver}}}}"></video>')
 
 
 def loop(name, poster):
@@ -67,7 +67,7 @@ def loop(name, poster):
     pst = f' poster="assets/img/{poster}-{ws[0]}.webp"' if ws else ''
     klein = handy(name, v)
     return (f'<video class="foto" muted playsinline loop autoplay preload="metadata"{pst}>'
-            f'<source src="{klein}" media="(max-width: 800px)"><source src="assets/video/{name}.mp4"></video>')
+            f'<source src="{klein}" media="(max-width: 800px)"><source src="assets/video/{name}.mp4?v={{{{ver}}}}"></video>')
 
 
 def ersetze(t):
