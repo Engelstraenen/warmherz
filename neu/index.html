@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WARMHERZ · Wo geht Ihre Wärme hin? Heizung & Wärmepumpe Bielefeld (Demo)</title>
+<meta name="description" content="Halten Sie die Wärmebild-Linse über das Haus und finden Sie die Wärmelecks. Heizlast, Umbau, Wärmepumpe, Förderung und Jobs in einer Geschichte. Demo von PROJEKT EX.">
+<meta name="theme-color" content="#121424">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="assets/css/style.css?v=202611270114">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23fff4c2'/%3E%3Cstop offset='.35' stop-color='%23ffc83d'/%3E%3Cstop offset='.65' stop-color='%23ff6a00'/%3E%3Cstop offset='1' stop-color='%233b1a8a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23g)'/%3E%3C/svg%3E">
+</head>
+<body class="start">
+<header class="kopf">
+  <a class="marke" href="index.html"><i></i>WARMHERZ</a>
+  <nav aria-label="Hauptmenü">
+    <a href="thermografie.html">Wärmebild</a>
+    <a href="waermepumpe.html">Wärmepumpe</a>
+    <a class="lang" href="heizungstausch.html">Heizungstausch</a>
+    <a href="foerderung.html">Förderung</a>
+    <a class="lang" href="index.html#k8">Bewertungen</a>
+    <a href="jobs.html">Jobs</a>
+    <a class="btn" href="foto-check.html">Foto-Check</a>
+  </nav>
+  <button class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+</header>
+<div class="menue" role="dialog" aria-label="Menü">
+  <button class="zu" aria-label="Menü schließen">×</button>
+  <a href="index.html">Start</a>
+  <a href="thermografie.html">Wärmebild-Check</a>
+  <a href="heizungstausch.html">Heizungstausch</a>
+  <a href="heizlast.html">Heizlast</a>
+  <a href="ablauf.html">Ablauf</a>
+  <a href="waermepumpe.html">Wärmepumpe</a>
+  <a href="foerderung.html">Förderung</a>
+  <a href="fussbodenheizung.html">Fußbodenheizung</a>
+  <a href="wartung.html">Wartung &amp; Notdienst</a>
+  <a href="index.html#k8">Bewertungen</a>
+  <a href="jobs.html">Jobs &amp; Ausbildung</a>
+  <a href="foto-check.html">Foto-Check</a>
+</div>
+<aside class="skala" aria-label="Kapitel nach Temperatur">
+  <span class="lbl">+40°</span>
+  <div class="bar"><div class="zeiger"><span class="grad">−10°</span></div></div>
+  <span class="lbl">−10°</span>
+  <button class="wb-schalter" aria-pressed="false" title="Ganze Seite im Wärmebild">IR</button>
+</aside>
+
+<div class="buehne" aria-hidden="true">
+  <div class="szene" data-k="k1" data-lecks='[{"x":46,"y":24,"name":"Dach & Traufe","wert":"15–20 %"},{"x":52,"y":47,"name":"Fenster","wert":"20–25 %"},{"x":60,"y":40,"name":"Rollladenkasten","wert":"Wärmebrücke"},{"x":70,"y":58,"name":"Außenwand","wert":"20–25 %"},{"x":54,"y":79,"name":"Sockel & Keller","wert":"5–11 %"}]'>
+    
+  </div>
+  <div class="szene" data-k="k2" data-wander='[{"x":52,"y":42},{"x":70,"y":35}]'></div>
+  <div class="szene" data-k="k3" data-wander='[{"x":62,"y":32},{"x":40,"y":45},{"x":80,"y":50}]'></div>
+  <div class="szene" data-k="k4"></div>
+  <div class="szene ohne-verlauf" data-k="k5"></div>
+  <div class="szene" data-k="k6" data-wander='[{"x":62,"y":55},{"x":40,"y":40},{"x":75,"y":30}]'></div>
+  <div class="szene" data-k="k7" data-wander='[{"x":45,"y":70},{"x":60,"y":60},{"x":30,"y":80}]'></div>
+  <div class="szene" data-k="k8" data-wander='[{"x":40,"y":45},{"x":55,"y":45},{"x":70,"y":45}]'></div>
+</div>
+<div class="linse" aria-hidden="true"><b></b></div>
+<div class="linse-tipp">Wärmebild-Linse: Maus bewegen oder antippen</div>
+
+<main>
+  <!-- K1 · Panel 1 -->
+  <section class="kap buehne-greif" id="k1" data-szene="k1" data-temp="-10" data-name="Wärmelecks">
+    <div class="text">
+      <p class="mono gelb hero-rein">Wärmebild · Bielefeld · −10 °C</p>
+      <h1 class="hero-rein">Wo geht Ihre <span class="gelb">Wärme</span> hin?</h1>
+      <p class="hero-rein">Halten Sie unsere Wärmebild-Linse über das Haus. Fünf Stellen verraten, wo die Heizung gegen die Kälte verliert.</p>
+      <div class="glas hero-rein" style="display:grid;gap:12px;max-width:440px">
+        <div class="lecks"><i></i><i></i><i></i><i></i><i></i><span><b data-leck-zahl>0</b> von 5 Wärmelecks gefunden</span></div>
+        <ul class="leck-liste">
+          <li data-i="0">Dach &amp; Traufe <b>15–20 %</b></li>
+          <li data-i="1">Fenster <b>20–25 %</b></li>
+          <li data-i="2">Rollladenkasten <b>Wärmebrücke</b></li>
+          <li data-i="3">Außenwand <b>20–25 %</b></li>
+          <li data-i="4">Sockel &amp; Keller <b>5–11 %</b></li>
+        </ul>
+        <p class="quelle">Typische Anteile am Wärmeverlust eines unsanierten Altbaus, Richtwerte (FIZ Karlsruhe, StMB Bayern). Jedes Haus ist anders.</p>
+        <p class="alle-lecks" hidden><a class="mehr" href="thermografie.html">Alle gefunden. Echten Wärmebild-Check buchen →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- K2 · Panel 2 -->
+  <section class="kap kurz" id="k2" data-szene="k2" data-temp="-6" data-name="Messen" data-anker="52,40">
+    <div class="text">
+      <p class="mono gelb">Kapitel 2 · Wir messen zuerst</p>
+      <h2 class="rein">Erst das Wärmebild. Dann die Heizung.</h2>
+      <p class="rein">Bevor wir irgendetwas anbieten, schauen wir uns Ihr Haus an, wie es wirklich ist: mit Wärmebildkamera, an einem kalten Abend, ohne Sonne auf der Fassade. So wird die neue Heizung nicht größer als nötig.</p>
+      <div class="fakt rein"><b>&lt; 5 °C</b><span>Außentemperatur, damit Wärmelecks sichtbar werden. Am besten abends oder früh morgens.</span></div>
+      <div class="fakt rein"><b>45 min</b><span>dauert unser Rundgang mit Kamera, innen und außen, Bericht mit Bildern danach.</span></div>
+      <a class="mehr rein" href="thermografie.html">So läuft der Wärmebild-Check →</a>
+    </div>
+  </section>
+
+  <!-- K3 · Panel 3 VORHER -->
+  <section class="kap" id="k3" data-szene="k3" data-temp="-2" data-name="Vorher" data-anker="62,32">
+    <div class="text">
+      <p class="mono gelb">Kapitel 3 · Vorher</p>
+      <h2 class="rein">Der Keller heizt mit. Leider nur sich selbst.</h2>
+      <p class="rein">Die Linse zeigt es: Alte Kessel und ungedämmte Rohre geben Wärme dort ab, wo sie niemand braucht.</p>
+      <div class="fakt rein"><b data-zaehl="86" data-vor="&gt; " data-nach=" %">0</b><span>der Ölheizungen ohne Brennwerttechnik in Deutschland sind älter als 20 Jahre. Bei Gas sind es rund 66 %.</span></div>
+      <div class="glas rein" style="display:grid;gap:10px;max-width:460px">
+        <div class="feld"><label for="heiz-bj">Baujahr Ihrer Heizung</label><input id="heiz-bj" type="range" min="1980" max="2025" value="2001"><output id="heiz-alt">25 Jahre</output></div>
+        <p id="heiz-msg" style="font-size:15px"></p>
+      </div>
+      <p class="quelle">Quelle: Erhebungen des Schornsteinfegerhandwerks 2025 (ZIV), veröffentlicht 05/2026.</p>
+      <a class="mehr rein" href="heizungstausch.html">Was beim Heizungstausch passiert →</a>
+    </div>
+  </section>
+
+  <!-- K4 · Panel 4 Heizlast -->
+  <section class="kap" id="k4" data-szene="k4" data-temp="4" data-name="Heizlast" data-anker="32,62">
+    <div class="text" style="max-width:640px">
+      <p class="mono gelb">Kapitel 4 · Heizlast</p>
+      <h2 class="rein">Wie viel Wärme braucht Ihr Haus wirklich?</h2>
+      <p class="rein">Wir rechnen Raum für Raum, nach DIN EN 12831. Hier die grobe Schätzung für Ihr Haus:</p>
+      <div class="glas rein" id="heizlast" style="display:grid;gap:14px">
+        <div class="feld"><label for="hl-flaeche">Wohnfläche</label><input id="hl-flaeche" type="range" min="80" max="260" step="5" value="140"><output id="hl-flaeche-out">140 m²</output></div>
+        <div class="feld"><label>Baujahr Haus</label><div class="wahl" id="hl-bj"><button data-v="1977" aria-pressed="true">bis 1977</button><button data-v="1994" aria-pressed="false">1978–94</button><button data-v="2001" aria-pressed="false">1995–2001</button><button data-v="2015" aria-pressed="false">2002–15</button><button data-v="neu" aria-pressed="false">ab 2016</button></div></div>
+        <div class="feld"><label>Gedämmt / neue Fenster?</label><div class="wahl" id="hl-san"><button data-v="0" aria-pressed="true">nein</button><button data-v="1" aria-pressed="false">ja, größtenteils</button></div></div>
+        <div style="display:flex;gap:20px;align-items:baseline;flex-wrap:wrap"><span class="ergebnis" id="hl-kw">0 kW</span><span class="mono" id="hl-wm2"></span></div>
+        <div class="balken" id="hl-balken"></div>
+        <p class="quelle">Richtwerte je Baualter, keine Heizlastberechnung. Die echte Berechnung machen wir vor Ort.</p>
+      </div>
+      <a class="mehr rein" href="heizlast.html">Warum die Heizlast alles entscheidet →</a>
+    </div>
+  </section>
+
+  <!-- K5 · Film: Umbau Heizkeller (Vorher → Arbeit → Ergebnis) -->
+  <section class="kap" id="k5" data-szene="k5" data-temp="10" data-name="Umbau" data-anker="50,50" data-linse="aus" style="min-height:320vh">
+    <div class="text">
+      <p class="mono gelb">Kapitel 5 · Der Umbau</p>
+      <h2>Drei Tage. Ein neuer Keller.</h2>
+      <div class="glas" style="display:grid;gap:4px;max-width:460px">
+        <div class="schritt-film" data-ab="0-0.25"><h3>1 · Ausbau</h3><p>Alter Kessel, Tanks und Leitungen raus. Öl wird fachgerecht abgepumpt und entsorgt.</p></div>
+        <div class="schritt-film" data-ab="0.25-0.5"><h3>2 · Hydraulik</h3><p>Innenmodul, Pufferspeicher, gedämmte Leitungen. Jede Verbindung gepresst, nicht gelötet.</p></div>
+        <div class="schritt-film" data-ab="0.5-0.75"><h3>3 · Inbetriebnahme</h3><p>Dichtheit prüfen, Anlage füllen, Wärmepumpe einstellen, Heizkurve auf Ihr Haus.</p></div>
+        <div class="schritt-film" data-ab="0.75-1.01"><h3>4 · Abgleich</h3><p>Hydraulischer Abgleich: Jeder Raum bekommt genau so viel Wasser, wie er braucht.</p></div>
+      </div>
+      <a class="mehr" href="ablauf.html">Der Ablauf Tag für Tag →</a>
+    </div>
+  </section>
+
+  <!-- K6 · Panel 6 NACHHER -->
+  <section class="kap" id="k6" data-szene="k6" data-temp="15" data-name="Nachher" data-anker="58,55">
+    <div class="text">
+      <p class="mono gelb">Kapitel 6 · Nachher</p>
+      <h2 class="rein">Draußen kälter. Drinnen warm.</h2>
+      <p class="rein">Halten Sie die Linse vor die Wärmepumpe: Die Luft, die herauskommt, ist kälter als die Winterluft. Die Wärme, die ihr fehlt, ist jetzt in Ihrem Haus.</p>
+      <div class="glas rein" id="wetter" style="display:grid;gap:8px;max-width:460px">
+        <span class="mono">Heute draußen</span>
+        <div style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><span class="ergebnis" id="w-temp">−2 °C</span><span>→ aus 1 kWh Strom werden ca. <b class="gelb" id="w-cop">3,4</b> kWh Wärme</span></div>
+        <p class="quelle"><span id="w-stand"></span>. Richtwert Luft/Wasser-Wärmepumpe bei 35 °C Vorlauf.</p>
+      </div>
+      <div class="glas rein" style="max-width:520px">
+        <span class="mono">Gemessene Jahresarbeitszahl im Bestand</span>
+        <div class="balken" style="margin-top:12px">
+          <div class="b"><span>Luft/Wasser Ø</span><span class="s"><i data-w="63%"></i></span><em>3,3</em></div>
+          <div class="b"><span>L/W beste</span><span class="s"><i data-w="77%"></i></span><em>4,0</em></div>
+          <div class="b"><span>Erdreich</span><span class="s"><i data-w="100%"></i></span><em>bis 5,2</em></div>
+        </div>
+        <p class="quelle" style="margin-top:10px">Fraunhofer ISE, Feldtest „WP-QS im Bestand“, Zwischenergebnis 2024 (Häuser von 1850 bis 2001).</p>
+      </div>
+      <a class="mehr rein" href="waermepumpe.html">Wie die Wärmepumpe aus Kälte Wärme macht →</a>
+    </div>
+  </section>
+
+  <!-- K6b · Förderung (eigene Fläche) -->
+  <section class="flaeche-kap" id="kfoerder" data-szene="k6" data-temp="18" data-name="Förderung" data-linse="aus" style="padding-bottom:70vh;background:linear-gradient(var(--bg) calc(100% - 70vh),transparent)">
+    <div class="raster">
+      <div class="s5" style="display:grid;gap:18px;align-content:start">
+        <p class="mono gelb">Kapitel 7 · Förderung</p>
+        <h2 class="rein">Bis zu 70 % zahlt der Staat.</h2>
+        <p class="rein">Heizungsförderung KfW 458 für selbst genutzte Häuser, Stand 21.07.2026. Am 01.02.2027 sinkt der Klimageschwindigkeitsbonus von 16 auf 12 %.</p>
+        <div class="countdown rein" id="countdown"></div>
+        <p class="quelle">Quelle: kfw.de/458 (Merkblatt, Stand 21.07.2026). Keine Rechts- oder Steuerberatung, Zahlen vor Antrag prüfen.</p>
+        <a class="mehr" href="foerderung.html">Alles zur Förderung →</a>
+      </div>
+      <div class="s7 glas" id="foerder" style="display:grid;gap:16px">
+        <div class="feld"><label for="fr-kosten">Kosten inkl. Einbau</label><input id="fr-kosten" type="range" min="15000" max="45000" step="500" value="32000"><output id="fr-kosten-out"></output></div>
+        <div class="feld"><label>Sie wohnen selbst im Haus?</label><div class="wahl" id="fr-selbst"><button data-v="1" aria-pressed="true">ja</button><button data-v="0" aria-pressed="false">nein, vermietet</button></div></div>
+        <div class="feld"><label>Zu versteuerndes Haushaltseinkommen</label><div class="wahl" id="fr-eink"><button data-v="30" aria-pressed="false">bis 30.000 €</button><button data-v="40" aria-pressed="false">bis 40.000 €</button><button data-v="50" aria-pressed="false">bis 50.000 €</button><button data-v="hoch" aria-pressed="true">darüber</button></div></div>
+        <div class="balken" id="fr-teile"></div>
+        <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:baseline">
+          <div><span class="mono">Zuschuss (<span id="fr-satz"></span>)</span><div class="ergebnis" id="fr-zuschuss"></div></div>
+          <div><span class="mono">Ihr Anteil</span><div style="font:700 32px var(--head)" id="fr-eigen"></div></div>
+        </div>
+        <p class="quelle">Förderfähig höchstens 28.000 € (erste Wohneinheit). Einkommensbonus 40/30/10 % bis 30/40/50 Tsd. € zu versteuerndem Einkommen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- K7 · Panel 7 · 21° -->
+  <section class="kap" id="k7" data-szene="k7" data-temp="21" data-name="21 Grad" data-anker="72,32">
+    <div class="text">
+      <p class="mono gelb">Kapitel 8 · Ankommen</p>
+      <div class="zahl-gross" data-zaehl="21" data-nach="°">0°</div>
+      <h2 class="rein">Warm bis in die Zehen.</h2>
+      <p class="rein">Mit Fußbodenheizung reichen 30 bis 35 °C Vorlauf. Genau das mag die Wärmepumpe. Die Linse zeigt: Der ganze Boden ist gleichmäßig warm.</p>
+      <div class="fakt rein"><b>35 °C</b><span>Vorlauf reichen bei Fußbodenheizung, Heizkörper brauchen oft 50 bis 55 °C.</span></div>
+      <a class="mehr rein" href="fussbodenheizung.html">Fußbodenheizung nachrüsten →</a>
+    </div>
+  </section>
+
+  <!-- K8 · Panel 8 · Team / Recruiting + Bewertungen -->
+  <section class="kap" id="k8" data-szene="k8" data-temp="30" data-name="Team" data-anker="50,48" style="min-height:240vh">
+    <div class="text" style="max-width:680px">
+      <p class="mono gelb">Kapitel 9 · Das Team</p>
+      <h2 class="rein">Hier fehlt noch jemand.</h2>
+      <div class="kinetik"><span>Ausbildung</span><span>Feste Crew</span><span>Ab 3.400 €*</span><small>* Beispielwert dieser Demo. Ausbildungsvergütung nach SHK-Tarif NRW.</small></div>
+      <div class="glas bewerbung" id="bewerbung">
+        <div style="display:flex;justify-content:space-between;align-items:center"><b>Bewerben in 60 Sekunden</b><span class="uhr">60 s</span></div>
+        <div class="schritt an"><span>Was willst du machen?</span><div class="wahl"><button data-stelle="azubi">Ausbildung</button><button data-stelle="monteur">Monteur/in</button><button data-stelle="quereinstieg">Quereinstieg</button><button data-stelle="kundendienst">Kundendienst</button></div></div>
+        <div class="schritt"><span>Erfahrung?</span><div class="wahl"><button data-erf="0">keine</button><button data-erf="1">1–3 Jahre</button><button data-erf="2">mehr</button></div></div>
+        <div class="schritt"><form style="display:grid;gap:10px"><input type="text" required placeholder="Vorname" aria-label="Vorname"><input type="tel" required placeholder="Handynummer" aria-label="Handynummer"><button class="btn">Abschicken</button></form></div>
+        <div class="schritt"><b class="gelb">Danke. Geschafft in <span id="bw-zeit"></span>.</b><span>Wir rufen dich innerhalb von 24 Stunden zurück. (Demo: nichts wurde gesendet.)</span></div>
+      </div>
+      <a class="mehr" href="jobs.html">Alle Jobs, Lohn und Ausbildung →</a>
+      <div class="glas rein" style="display:grid;gap:12px">
+        <span class="mono">Was Kunden sagen</span>
+        <div class="stimmen">
+          <div class="stimme"><p>„Sie kamen mit der Wärmebildkamera, bevor überhaupt über Geräte geredet wurde. Das hat Vertrauen gemacht.“</p><small>Beispiel · noch keine echte Bewertung</small></div>
+          <div class="stimme"><p>„Drei Tage Keller-Baustelle, danach sauberer als vorher. Und die Förderung lief über sie.“</p><small>Beispiel · noch keine echte Bewertung</small></div>
+          <div class="stimme"><p>„Der Notdienst war um zwei Uhr nachts da. Bei minus acht Grad.“</p><small>Beispiel · noch keine echte Bewertung</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- K9 · Panel 9 · Foto-Check -->
+  <section class="flaeche-kap" id="k9" data-szene="k8" data-temp="37" data-name="Foto-Check" data-linse="aus">
+    <div class="raster" style="align-items:center">
+      <div class="s6" style="display:grid;gap:18px">
+        <p class="mono gelb">Zum Schluss · Ihr Haus</p>
+        <h2 class="rein">Foto schicken. Angebot bekommen.</h2>
+        <p class="rein">Heizkeller, Typenschild, ein Heizkörper, das Haus von außen. Drei bis fünf Fotos reichen für eine erste Einschätzung, ohne Termin.</p>
+        <div class="zeile" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="foto-check.html">Foto-Check starten</a><a class="btn leer" href="tel:+495210000000">Notdienst 24/7</a></div>
+      </div>
+      <div class="s6">
+        <div class="handy"><div class="bild"><div class="top"></div><div class="inhalt"><b>Ihr Vorab-Check</b><span class="quelle">5 Fotos · 2 Minuten · Antwort am nächsten Werktag</span><a class="btn" href="foto-check.html" style="justify-content:center">Foto schicken, Angebot bekommen</a></div></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="spalten">
+    <div><a class="marke" href="index.html"><i></i>WARMHERZ</a><small>Heizung · Wärmepumpe · Bad. Bielefeld seit 1987.<br>Demo-Webseite von PROJEKT EX, fiktiver Betrieb.</small></div>
+    <div><b>Leistungen</b><a href="thermografie.html">Wärmebild-Check</a><a href="heizungstausch.html">Heizungstausch</a><a href="waermepumpe.html">Wärmepumpe</a><a href="fussbodenheizung.html">Fußbodenheizung</a><a href="wartung.html">Wartung &amp; Notdienst</a></div>
+    <div><b>Planen</b><a href="heizlast.html">Heizlast</a><a href="ablauf.html">Ablauf</a><a href="foerderung.html">Förderung</a><a href="foto-check.html">Foto-Check</a></div>
+    <div><b>Kontakt</b><a href="tel:+495210000000">0521 000 000 (Demo)</a><a href="foto-check.html">Anfrage per Foto</a><a href="jobs.html">Jobs &amp; Ausbildung</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+  </div>
+  <small>Alle Zahlen zu Förderung und Effizienz mit Stand-Datum und Quelle, ohne Gewähr. Personen, Firma und Bewertungen sind Beispiele dieser Demo.</small>
+</footer>
+<div class="demo-hinweis">Demo · fiktiver Betrieb</div>
+<script src="assets/js/linse.js?v=202611270114" defer></script>
+<script src="assets/js/main.js?v=202611270114" defer></script>
+</body>
+</html>

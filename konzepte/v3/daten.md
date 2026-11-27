@@ -12,3 +12,12 @@
 ## Erklärwerte (allgemein, physikalisch)
 - JAZ 3,3 = aus 1 kWh Strom werden im Jahresmittel 3,3 kWh Wärme. COP = Momentwert bei Prüfbedingung (z. B. A2/W35), JAZ = gemessenes Jahresmittel.
 - Heizlast nach DIN EN 12831 raumweise, Grundlage für Gerätegröße; hydraulischer Abgleich Fördervoraussetzung.
+## Wärmeverluste Altbau-EFH (Richtwerte, Quellen weichen ab)
+- Dach 15–20 %, Fenster 20–25 %, Außenwand ca. 20–25 %, Lüftung 10–20 %, Keller/Boden 5–11 %, Heizung/Abgas 24–35 % (je nach Quelle).
+- Quellen: baulinks.de/webplugin/2010/1212.php4 (FIZ Karlsruhe), Bayern-Broschüre „Energetische Sanierung“ (mobilitaet.bayern.de), Uni-Düsseldorf-Broschüre.
+## Heizungsbestand (Schornsteinfeger-Erhebung 2025, ZIV, Mai 2026)
+- Ölheizungen ohne Brennwert: > 86 % älter als 20 Jahre. Gas ohne Brennwert: ca. 66 % älter als 20 Jahre.
+- Quellen: schornsteinfeger.de Pressemeldung 05/2026, solarserver.de 22.05.2026.
+## Ausbildung
+- Mindestausbildungsvergütung 2026 (BBiG): 724 / 854 / 977 / 1.014 € (1.–4. Jahr). SHK-Tarif NRW liegt darüber, +2,95 % ab 01.03.2026 (IG Metall NRW).
+- Lohn „ab 3.400 €“ = Demo-Beispielwert der fiktiven Firma, als Beispiel kennzeichnen.

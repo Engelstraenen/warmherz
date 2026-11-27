@@ -1,0 +1,21 @@
+---
+title: Foto-Check · WARMHERZ (Demo)
+desc: Drei bis fünf Fotos schicken, Einschätzung am nächsten Werktag bekommen.
+bodyclass: unter
+---
+<main>
+<section class="u-hero ohne-bild"><div class="text"><a class="zurueck" href="index.html#k9">← Zurück zur Geschichte</a><p class="mono gelb hero-rein">Foto-Check</p><h1 class="hero-rein">Foto schicken. Angebot bekommen.</h1><p class="hero-rein">Ohne Termin, ohne Formular-Marathon. Fünf Fotos und ein Satz reichen für die erste Einschätzung.</p></div></section>
+<section class="u-teil"><div class="raster" style="align-items:start"><div class="s7 glas" id="fotocheck"><form style="display:grid;gap:16px">
+<div class="feld"><label>Ihre Fotos (<span id="fc-zahl">0</span> von 5)</label><div class="fotos">
+<label style="position:relative"><input type="file" accept="image/*"><span>Heiz-<br>keller</span></label>
+<label style="position:relative"><input type="file" accept="image/*"><span>Typen-<br>schild</span></label>
+<label style="position:relative"><input type="file" accept="image/*"><span>Heiz-<br>körper</span></label>
+<label style="position:relative"><input type="file" accept="image/*"><span>Haus<br>außen</span></label>
+<label style="position:relative"><input type="file" accept="image/*"><span>frei</span></label></div></div>
+<div class="feld"><label for="fc-text">Was sollen wir wissen?</label><textarea id="fc-text" placeholder="z. B. Ölheizung von 1998, 140 m², Fußbodenheizung im Bad"></textarea></div>
+<div class="feld"><label for="fc-tel">Telefon oder E-Mail</label><input id="fc-tel" type="text" required></div>
+<button class="btn">Foto-Check senden</button>
+<p class="quelle">Demo: Fotos bleiben in Ihrem Browser, nichts wird gesendet. Im echten Betrieb landet die Anfrage als Akte in der Werkakte-App.</p></form>
+<div class="fc-danke" hidden><h3 class="gelb">Angekommen.</h3><p>Wir melden uns am nächsten Werktag mit einer ersten Einschätzung und den nächsten Schritten.</p></div></div>
+<div class="s5" style="display:grid;gap:14px"><h3>Was wir daraus lesen</h3><div class="fakt"><b>Typenschild</b><span>Alter, Leistung und Art des Kessels.</span></div><div class="fakt"><b>Keller</b><span>Platz für Speicher und Innenmodul, Leitungswege.</span></div><div class="fakt"><b>Heizkörper</b><span>Größe und Bauart, erste Idee zur Vorlauftemperatur.</span></div><div class="fakt"><b>Außen</b><span>Standort fürs Außengerät, Abstand zum Nachbarn.</span></div></div></div></section>
+</main>
