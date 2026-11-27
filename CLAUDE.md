@@ -8,6 +8,15 @@ Gilt zusätzlich zur globalen Masterfile (~/.claude/CLAUDE.md).
 - Verbindung zur App **Werkakte** (`~/Documents/handwerker-app`): Anfragen und Bewerbungen landen als Akte in der App.
 - Vorgänger/Referenz: WÄRMEWERK-Demo (https://engelstraenen.github.io/demo-getlayers-01/pex-pr-preise-leere-punkte-v1/referenzen/waermewerk/), wirkte zu technisch/kalt.
 
+## 0. NEUBAU V3 „Wärmebild“ (ab 27.11.2026, ersetzt Stil A „Signal“ für die neue Seite)
+- Eugen wählte Storyboard 1 „Wärmebild“: Finger/Maus = Wärmebildkamera-Linse, Linsen-Portal als Übergang, Temperatur-Skala (−10…+40°) als Navigation.
+- Farbwelt Tinte #121424 + Wärmebild-Gelb #ffc83d, Schrift IBM Plex Sans 700 + Inter Tight (lokal).
+- Quelle src3/ + tools/build3.py, Unterseiten tools/seiten3.py → neu/. Bilder assets-roh/ → tools/assets3.py (schärfen, WebP). Wärmebild-Paare per tools/align_waerme.py deckungsgleich.
+- Lokal: python3 tools/serve3.py 4365 → http://localhost:4365 (Port 4365 = WARMHERZ V3).
+- Online: tools/publish3.sh "Text" → Repo https://github.com/Engelstraenen/warmherz-site, Seite https://engelstraenen.github.io/warmherz-site/ (gh-pages per commit-tree aus main:neu).
+- Drehbuch konzepte/v3/drehbuch.md, Daten konzepte/v3/daten.md, Bild-Jobs konzepte/v3/bild-jobs.json, Film-Prompts konzepte/v3/film-prompts.md.
+- Alte Seite (site/, Repo warmherz) bleibt unverändert online, bis Eugen V3 abnimmt.
+
 ## 2. Qualitätsanspruch & Referenzen
 - STIL A „SIGNAL“ (Eugen 18.11.2026, verbindlich): Schwarz #0E0E0E, Weiß, Papier #F2EFEA, EINE Akzentfarbe Signal-Orange #FF5B1F. Schrift: IBM Plex Sans 700 (Überschriften, wie Werkakte-App, Eugen 18.11.2026) + Inter Tight (Text). Bricolage war „zu verspielt“. NIE Kursivschrift, keine Serifen-Akzente, kein Braun/Creme/Petrol. Hervorhebung nur per Farbe.
 - Gruppenfotos immer eng, in Interaktion, echt (nie in einer Reihe mit Abstand). Freier Platz = Foto erzählt es selbst (Armgeste/leerer Stuhl) + kräftiger orange Leuchtring mit Etikett, nie dünne gestrichelte Linie.
