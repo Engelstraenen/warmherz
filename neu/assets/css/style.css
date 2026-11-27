@@ -248,3 +248,9 @@ textarea{min-height:110px;resize:vertical}
   .linse b{font-size:13px;max-width:calc(var(--lr)*2);white-space:normal;text-align:center}
   .demo-hinweis{font-size:14px;bottom:6px;left:6px;padding:4px 8px}
 }
+/* Mindestschrift 14 px überall (Mobil-Regel), Skala-Knöpfe nie über Text */
+.quelle,.kap .text p.quelle,.mono,.feld label,.countdown span,.stimme small,.fotos label,.kinetik small,.skala .lbl,.schieber .tag,.linse b,.wb-schalter{font-size:14px}
+.tabelle td,.tabelle th{word-break:break-word;hyphens:auto}
+@media (max-width:760px){.wb-schalter{margin-right:0}.kap,.flaeche-kap,.u-teil,.fuss{padding-right:calc(var(--pad) + 40px)}}
+@media (max-height:500px){.skala .punkt{display:none}.skala{height:60vh}.wb-schalter{width:44px;height:44px}}
+.kap#k5 .text{position:sticky;top:0;padding-bottom:40px}
