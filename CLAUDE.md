@@ -66,6 +66,7 @@ Gilt zusätzlich zur globalen Masterfile (~/.claude/CLAUDE.md).
 - Webseite: ?von= aus Job-Links an den Bewerbungs-Chat weitergeben.
 
 ## 9. Entschieden
+- 27.11.2026 (Eugen): V3 „Wärmebild“ ABGENOMMEN, fertig. Repo warmherz-site geht an Grogbot (projektex.de). Filme 4K (Scroll-Filme all-intra), Spulen von Eugen als sauber bestätigt.
 - 18./19.11.2026: Wartung-Video = Storyboard A (Ankunft im Schnee), Startbild A2 (Hände frei, 1 Koffer am Boden, kein Logo), Final MiniMax H3 2K + ffmpeg-Nachschärfung (cas+unsharp), Schlagwörter als HTML-Overlay synchron zur Videozeit (film.js), Handy lädt 720p. Vor jeder Final-Lieferung `python3 tools/video_check.py <video> <startbild>` + Gesicht alle 0,25 s prüfen.
 - 19.11.2026: Scroll-Geschichten (flow.js) auf Ablauf, Fußbodenheizung, Bad, Wartung; Heizungstausch-Kopfbild = Vorher/Nachher-Schieber. projektex.de hat eine KOPIE der Seite (kein iframe) → nach jedem Deploy muss Grogpot neu hochladen.
 - 19.11.2026 (Eugen): Alles immer auf GitHub pushen und öffentlich stellen, ohne Rückfrage. Website online: https://engelstraenen.github.io/warmherz/ · App-Demo: https://engelstraenen.github.io/werkakte/
