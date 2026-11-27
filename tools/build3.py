@@ -51,9 +51,21 @@ def film(name, poster):
             f'<source src="{klein}" media="(max-width: 800px)"><source src="assets/video/{name}.mp4"></video>')
 
 
+def loop(name, poster):
+    v = os.path.join(OUT, 'assets', 'video', name + '.mp4')
+    if not os.path.exists(v):
+        return img(poster, 'foto')
+    ws = breiten(poster)
+    pst = f' poster="assets/img/{poster}-{ws[0]}.webp"' if ws else ''
+    klein = f'assets/video/{name}-720.mp4' if os.path.exists(v.replace('.mp4', '-720.mp4')) else f'assets/video/{name}.mp4'
+    return (f'<video class="foto" muted playsinline loop autoplay preload="metadata"{pst}>'
+            f'<source src="{klein}" media="(max-width: 800px)"><source src="assets/video/{name}.mp4"></video>')
+
+
 def ersetze(t):
     t = re.sub(r'\{\{img:([\w-]+):([\w-]+)(:eager)?\}\}', lambda m: img(m[1], m[2], bool(m[3])), t)
     t = re.sub(r'\{\{imgtag:([\w-]+):([^}]+)\}\}', lambda m: imgtag(m[1], m[2]), t)
+    t = re.sub(r'\{\{loop:([\w-]+):([\w-]+)\}\}', lambda m: loop(m[1], m[2]), t)
     t = re.sub(r'\{\{film:([\w-]+):([\w-]+)\}\}', lambda m: film(m[1], m[2]), t)
     return t
 
@@ -62,7 +74,6 @@ SKALA = '''<aside class="skala" aria-label="Kapitel nach Temperatur">
   <span class="lbl">+40°</span>
   <div class="bar"><div class="zeiger"><span class="grad">−10°</span></div></div>
   <span class="lbl">−10°</span>
-  <button class="wb-schalter" aria-pressed="false" title="Ganze Seite im Wärmebild">IR</button>
 </aside>'''
 
 

@@ -7,9 +7,14 @@ P = os.path.join(HERE, 'src3', 'pages')
 def hero(foto, waerme, kicker, h1, text, zurueck, extra=''):
     if not foto:
         return f'''<section class="u-hero ohne-bild"><div class="text"><a class="zurueck" href="index.html#{zurueck}">← Zurück zur Geschichte</a><p class="mono gelb hero-rein">{kicker}</p><h1 class="hero-rein">{h1}</h1><p class="hero-rein">{text}</p>{extra}</div></section>'''
+    # Upgrade 27.11.2026: Wärmebild-Linse nur noch auf der Wärmebild-Seite, Filme statt Standbild wo vorhanden
+    if foto != 'b1':
+        waerme = None
+    film = {'b8': 'f2', 'b6': 'f3'}.get(foto)
     w = f'{{{{img:{waerme}:waerme}}}}' if waerme else ''
     ring = '<div class="linse u-linse" aria-hidden="true"><b></b></div>' if waerme else ''
-    return f'''<section class="u-hero"><div class="szene">{{{{img:{foto}:foto:eager}}}}{w}</div>{ring}
+    bild = f'{{{{loop:{film}:{foto}}}}}' if film else f'{{{{img:{foto}:foto:eager}}}}'
+    return f'''<section class="u-hero"><div class="szene">{bild}{w}</div>{ring}
 <div class="text"><a class="zurueck" href="index.html#{zurueck}">← Zurück zur Geschichte</a><p class="mono gelb hero-rein">{kicker}</p><h1 class="hero-rein">{h1}</h1><p class="hero-rein">{text}</p>{extra}</div></section>'''
 
 def faq(*qa):
@@ -41,7 +46,7 @@ S['thermografie'] = ('Wärmebild-Check · WARMHERZ (Demo)', 'Thermografie vor de
   ('Warum nicht im Sommer?', 'Ohne Temperaturunterschied zwischen innen und außen gibt es nichts zu sehen. Mindestens 10 bis 15 Grad Unterschied sind nötig.')) + '</section>',
  cta('Wärmebild-Check anfragen')])
 S['heizungstausch'] = ('Heizungstausch · WARMHERZ (Demo)', 'Vom alten Öl- oder Gaskessel zur Wärmepumpe: Vorher, Arbeit, Ergebnis.', 'b3', 'k3', [
- hero('b3', 'b3t', 'Heizungstausch', 'Raus mit dem alten Kessel.', 'Bewegen Sie die Linse über den Keller: Wo es leuchtet, geht Wärme verloren, bevor sie ein Zimmer erreicht.', 'k3'),
+ hero('b3', 'b3t', 'Heizungstausch', 'Raus mit dem alten Kessel.', 'Alter Kessel, ungedämmte Rohre, Öltanks: Hier geht Wärme verloren, bevor sie ein Zimmer erreicht. So läuft der Tausch.', 'k3'),
  '''<section class="u-teil"><h2 class="rein">Vorher und nachher.</h2><div class="schieber" style="--s:50%">{{imgtag:b5:Neuer Heizkeller mit Hydraulikmodul}}<div class="oben" style="position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--s)) 0 0)">{{imgtag:b3:Alter Heizkeller mit Ölkessel}}</div><div class="griff"></div><span class="tag l">Vorher</span><span class="tag r">Nachher</span></div></section>''',
  '''<section class="u-teil"><h2 class="rein">Wie alt sind Deutschlands Heizungen?</h2><div class="glas" style="max-width:720px"><div class="balken">
 <div class="b"><span>Öl, ohne Brennwert</span><span class="s"><i data-w="86%"></i></span><em>86 %</em></div>
@@ -104,19 +109,23 @@ S['foerderung'] = ('Förderung · WARMHERZ (Demo)', 'KfW 458 Heizungsförderung,
 <tr><td>Deckel</td><td><b>70 %</b> (80 % bei geringem Einkommen)</td><td></td></tr>
 <tr><td>Förderfähige Kosten</td><td><b>max. 28.000 €</b></td><td>erste Wohneinheit</td></tr></table></div>
 <p class="quelle">Quellen: kfw.de/458, Merkblatt Stand 21.07.2026; cleanthinking.de (Juli 2026). Ein Effizienzbonus ist seit 21.07.2026 nicht mehr aufgeführt. Für Q1/2027 ist ein Wertschöpfungsbonus angekündigt, Details offen. Keine Rechts- oder Steuerberatung.</p></section>''',
- '''<section class="u-teil"><h2 class="rein">Rechnen Sie selbst.</h2><div class="glas" id="foerder" style="display:grid;gap:16px;max-width:760px">
-<div class="feld"><label for="fr-kosten">Kosten inkl. Einbau</label><input id="fr-kosten" type="range" min="15000" max="45000" step="500" value="32000"><output id="fr-kosten-out"></output></div>
-<div class="feld"><label>Sie wohnen selbst im Haus?</label><div class="wahl" id="fr-selbst"><button data-v="1" aria-pressed="true">ja</button><button data-v="0" aria-pressed="false">nein, vermietet</button></div></div>
-<div class="feld"><label>Zu versteuerndes Haushaltseinkommen</label><div class="wahl" id="fr-eink"><button data-v="30" aria-pressed="false">bis 30.000 €</button><button data-v="40" aria-pressed="false">bis 40.000 €</button><button data-v="50" aria-pressed="false">bis 50.000 €</button><button data-v="hoch" aria-pressed="true">darüber</button></div></div>
-<div class="balken" id="fr-teile"></div>
-<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:baseline"><div><span class="mono">Zuschuss (<span id="fr-satz"></span>)</span><div class="ergebnis" id="fr-zuschuss"></div></div><div><span class="mono">Ihr Anteil</span><div style="font:700 32px var(--head)" id="fr-eigen"></div></div></div></div></section>''',
+ '''<section class="u-teil"><h2 class="rein">Rechnen Sie selbst.</h2><div class="foerder-buehne u-foerder">
+<div class="foerder-text"><div id="foerder" class="foerder-regler">
+<div class="feld"><label for="fr-kosten">Was kostet Ihre neue Heizung? <output id="fr-kosten-out"></output></label><input id="fr-kosten" type="range" min="15000" max="45000" step="500" value="32000"></div>
+<div class="feld"><label>Wohnen Sie selbst im Haus?</label><div class="wahl" id="fr-selbst"><button data-v="1" aria-pressed="true">ja</button><button data-v="0" aria-pressed="false">vermietet</button></div></div>
+<div class="feld"><label>Haushaltseinkommen (zu versteuern)</label><div class="wahl" id="fr-eink"><button data-v="30" aria-pressed="false">bis 30 T€</button><button data-v="40" aria-pressed="false">bis 40 T€</button><button data-v="50" aria-pressed="false">bis 50 T€</button><button data-v="hoch" aria-pressed="true">mehr</button></div></div>
+</div></div>
+<div class="thermo-wrap"><svg class="thermo" viewBox="0 0 160 560" aria-hidden="true"><rect class="rohr" x="52" y="16" width="56" height="440" rx="28"/><g class="teile"><rect id="th-g" x="60" width="40"/><rect id="th-k" x="60" width="40"/><rect id="th-e" x="60" width="40"/></g><circle class="kugel" cx="80" cy="490" r="48"/><g class="striche"></g></svg>
+<ul class="thermo-legende" id="fr-teile"></ul><div class="thermo-zahl"><span class="mono">Zuschuss <span id="fr-satz"></span></span><b class="ergebnis" id="fr-zuschuss"></b></div><div class="kostenbalken"><i id="fr-bz"></i><span>Ihr Anteil <b id="fr-eigen"></b></span></div></div>
+<p class="quelle foerder-quelle">kfw.de/458, Stand 21.07.2026. Förderfähig max. 28.000 € (1. Wohneinheit), Deckel 70 %, bei geringem Einkommen 80 %. Keine Rechts- oder Steuerberatung.</p>
+</div></section>''',
  '<section class="u-teil"><h2 class="rein">Häufige Fragen.</h2>' + faq(
   ('Wann muss der Antrag gestellt werden?', 'Vor dem Auftrag, mit einem Liefer- und Leistungsvertrag mit aufschiebender Bedingung. Wir bereiten das mit Ihnen vor.'),
   ('Gilt das auch für Vermieter?', 'Ja, mit der Grundförderung von 30 %. Die Boni sind an selbst genutztes Wohneigentum gebunden.'),
   ('Was ist mit dem Wertschöpfungsbonus?', 'Er ist für das erste Quartal 2027 angekündigt. Bis die Regeln feststehen, rechnen wir ohne ihn.')) + '</section>',
  cta('Förderung mit Foto-Check klären')])
 S['fussbodenheizung'] = ('Fußbodenheizung · WARMHERZ (Demo)', 'Fußbodenheizung nachrüsten: niedrige Vorlauftemperatur, gleichmäßige Wärme, ideal für die Wärmepumpe.', 'b7', 'k7', [
- hero('b7', 'b7t', 'Fußbodenheizung', 'Der ganze Boden ist die Heizung.', 'Bewegen Sie die Linse über den Boden: gleichmäßig warm, ohne heiße Stellen am Fenster.', 'k7'),
+ hero('b7', 'b7t', 'Fußbodenheizung', 'Der ganze Boden ist die Heizung.', 'Gleichmäßig warm von unten, ohne heiße Stellen am Fenster. Und genau die niedrige Vorlauftemperatur, die eine Wärmepumpe mag.', 'k7'),
  '''<section class="u-teil"><h2 class="rein">Warum der Boden besser heizt.</h2><div class="tab-wrap"><table class="tabelle"><tr><th></th><th>Heizkörper (alt)</th><th>Fußbodenheizung</th></tr>
 <tr><td>Vorlauftemperatur</td><td>50–55 °C, im Altbau oft mehr</td><td><b>30–35 °C</b></td></tr>
 <tr><td>Wärmeverteilung</td><td>warm am Heizkörper, kalt am Boden</td><td><b>gleichmäßig im Raum</b></td></tr>

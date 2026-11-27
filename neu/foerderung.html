@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#121424">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-700.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="assets/css/style.css?v=202611270322">
+<link rel="stylesheet" href="assets/css/style.css?v=202611270622">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23fff4c2'/%3E%3Cstop offset='.35' stop-color='%23ffc83d'/%3E%3Cstop offset='.65' stop-color='%23ff6a00'/%3E%3Cstop offset='1' stop-color='%233b1a8a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23g)'/%3E%3C/svg%3E">
 </head>
 <body class="unter">
@@ -51,12 +51,16 @@
 <tr><td>Deckel</td><td><b>70 %</b> (80 % bei geringem Einkommen)</td><td></td></tr>
 <tr><td>Förderfähige Kosten</td><td><b>max. 28.000 €</b></td><td>erste Wohneinheit</td></tr></table></div>
 <p class="quelle">Quellen: kfw.de/458, Merkblatt Stand 21.07.2026; cleanthinking.de (Juli 2026). Ein Effizienzbonus ist seit 21.07.2026 nicht mehr aufgeführt. Für Q1/2027 ist ein Wertschöpfungsbonus angekündigt, Details offen. Keine Rechts- oder Steuerberatung.</p></section>
-<section class="u-teil"><h2 class="rein">Rechnen Sie selbst.</h2><div class="glas" id="foerder" style="display:grid;gap:16px;max-width:760px">
-<div class="feld"><label for="fr-kosten">Kosten inkl. Einbau</label><input id="fr-kosten" type="range" min="15000" max="45000" step="500" value="32000"><output id="fr-kosten-out"></output></div>
-<div class="feld"><label>Sie wohnen selbst im Haus?</label><div class="wahl" id="fr-selbst"><button data-v="1" aria-pressed="true">ja</button><button data-v="0" aria-pressed="false">nein, vermietet</button></div></div>
-<div class="feld"><label>Zu versteuerndes Haushaltseinkommen</label><div class="wahl" id="fr-eink"><button data-v="30" aria-pressed="false">bis 30.000 €</button><button data-v="40" aria-pressed="false">bis 40.000 €</button><button data-v="50" aria-pressed="false">bis 50.000 €</button><button data-v="hoch" aria-pressed="true">darüber</button></div></div>
-<div class="balken" id="fr-teile"></div>
-<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:baseline"><div><span class="mono">Zuschuss (<span id="fr-satz"></span>)</span><div class="ergebnis" id="fr-zuschuss"></div></div><div><span class="mono">Ihr Anteil</span><div style="font:700 32px var(--head)" id="fr-eigen"></div></div></div></div></section>
+<section class="u-teil"><h2 class="rein">Rechnen Sie selbst.</h2><div class="foerder-buehne u-foerder">
+<div class="foerder-text"><div id="foerder" class="foerder-regler">
+<div class="feld"><label for="fr-kosten">Was kostet Ihre neue Heizung? <output id="fr-kosten-out"></output></label><input id="fr-kosten" type="range" min="15000" max="45000" step="500" value="32000"></div>
+<div class="feld"><label>Wohnen Sie selbst im Haus?</label><div class="wahl" id="fr-selbst"><button data-v="1" aria-pressed="true">ja</button><button data-v="0" aria-pressed="false">vermietet</button></div></div>
+<div class="feld"><label>Haushaltseinkommen (zu versteuern)</label><div class="wahl" id="fr-eink"><button data-v="30" aria-pressed="false">bis 30 T€</button><button data-v="40" aria-pressed="false">bis 40 T€</button><button data-v="50" aria-pressed="false">bis 50 T€</button><button data-v="hoch" aria-pressed="true">mehr</button></div></div>
+</div></div>
+<div class="thermo-wrap"><svg class="thermo" viewBox="0 0 160 560" aria-hidden="true"><rect class="rohr" x="52" y="16" width="56" height="440" rx="28"/><g class="teile"><rect id="th-g" x="60" width="40"/><rect id="th-k" x="60" width="40"/><rect id="th-e" x="60" width="40"/></g><circle class="kugel" cx="80" cy="490" r="48"/><g class="striche"></g></svg>
+<ul class="thermo-legende" id="fr-teile"></ul><div class="thermo-zahl"><span class="mono">Zuschuss <span id="fr-satz"></span></span><b class="ergebnis" id="fr-zuschuss"></b></div><div class="kostenbalken"><i id="fr-bz"></i><span>Ihr Anteil <b id="fr-eigen"></b></span></div></div>
+<p class="quelle foerder-quelle">kfw.de/458, Stand 21.07.2026. Förderfähig max. 28.000 € (1. Wohneinheit), Deckel 70 %, bei geringem Einkommen 80 %. Keine Rechts- oder Steuerberatung.</p>
+</div></section>
 <section class="u-teil"><h2 class="rein">Häufige Fragen.</h2><div class="faq"><details><summary>Wann muss der Antrag gestellt werden?</summary><p>Vor dem Auftrag, mit einem Liefer- und Leistungsvertrag mit aufschiebender Bedingung. Wir bereiten das mit Ihnen vor.</p></details><details><summary>Gilt das auch für Vermieter?</summary><p>Ja, mit der Grundförderung von 30 %. Die Boni sind an selbst genutztes Wohneigentum gebunden.</p></details><details><summary>Was ist mit dem Wertschöpfungsbonus?</summary><p>Er ist für das erste Quartal 2027 angekündigt. Bis die Regeln feststehen, rechnen wir ohne ihn.</p></details></div></section>
 <section class="u-teil"><h2 class="rein">Ihr nächster Schritt.</h2><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="foto-check.html">Förderung mit Foto-Check klären</a><a class="btn leer" href="tel:+495210000000">0521 000 000 (Demo)</a></div></section>
 </main>
@@ -71,6 +75,6 @@
   <small>Alle Zahlen zu Förderung und Effizienz mit Stand-Datum und Quelle, ohne Gewähr. Personen, Firma und Bewertungen sind Beispiele dieser Demo.</small>
 </footer>
 <div class="demo-hinweis">Demo · fiktiv</div>
-<script src="assets/js/main.js?v=202611270322" defer></script>
+<script src="assets/js/main.js?v=202611270622" defer></script>
 </body>
 </html>

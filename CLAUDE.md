@@ -16,6 +16,7 @@ Gilt zusätzlich zur globalen Masterfile (~/.claude/CLAUDE.md).
 - Online: tools/publish3.sh "Text" → Repo https://github.com/Engelstraenen/warmherz-site, Seite https://engelstraenen.github.io/warmherz-site/ (gh-pages per commit-tree aus main:neu).
 - Drehbuch konzepte/v3/drehbuch.md, Daten konzepte/v3/daten.md, Bild-Jobs konzepte/v3/bild-jobs.json, Film-Prompts konzepte/v3/film-prompts.md.
 - Alte Seite (site/, Repo warmherz) bleibt unverändert online, bis Eugen V3 abnimmt.
+- UPGRADE 27.11.2026 (Eugen-Kritik: Infrarot überall, Regler ohne Wirkung, zu viel Text, repetitiv): Linse NUR im Einstieg k1 (und Unterseiten-Hero b1), jedes Kapitel eigene Mechanik + eigener Übergang (data-ueber zoom/wisch/portal/fade in linse.js), Regler müssen sichtbar etwas verändern (Haus-Grafik, Wärmebild-Wisch, Wärme-Blöcke, Thermometer), Text = Überschrift + 1 Zeile. Filme F1 Umbau, F2 Team (Loop), F3 Wärmepumpe (Scroll). Platzhalter {{loop:NAME:POSTER}} in build3.py.
 
 ## 2. Qualitätsanspruch & Referenzen
 - STIL A „SIGNAL“ (Eugen 18.11.2026, verbindlich): Schwarz #0E0E0E, Weiß, Papier #F2EFEA, EINE Akzentfarbe Signal-Orange #FF5B1F. Schrift: IBM Plex Sans 700 (Überschriften, wie Werkakte-App, Eugen 18.11.2026) + Inter Tight (Text). Bricolage war „zu verspielt“. NIE Kursivschrift, keine Serifen-Akzente, kein Braun/Creme/Petrol. Hervorhebung nur per Farbe.

@@ -10,9 +10,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'abnahme'); os.makedirs(OUT, exist_ok=True)
 SEITEN = [
   ('haupt', 'index.html', 'konzepte/v3/roh/sb1.png', [
-    ('Haus nachts, Linse zeigt Wärmelecks', 'k1', .02), ('Monteurin mit Wärmebildkamera', 'k2', .15), ('Vorher: alter Heizkeller', 'k3', .15),
-    ('Heizlast am Küchentisch', 'k4', .05), ('Umbau (Scroll-Film)', 'k5', .55), ('Nachher: Wärmepumpe im Schnee', 'k6', .1),
-    ('21°: Wohnzimmer, warmer Boden', 'k7', .1), ('Team am Transporter', 'k8', .05), ('Foto-Check (Handy)', 'k9', .2)]),
+    ('Haus nachts, Linse zeigt Wärmelecks', 'k1', .02), ('Monteurin mit Wärmebildkamera', 'k2', .6), ('Vorher: alter Heizkeller', 'k3', .4),
+    ('Heizlast: Haus als Wärmebild-Grafik', 'k4', .4), ('Umbau (Scroll-Film)', 'k5', .55), ('Nachher: Wärmepumpe (Scroll-Film)', 'k6', .45),
+    ('21°: Wohnzimmer, Trennlinie', 'k7', .45), ('Team (Film)', 'k8', .12), ('Foto-Check (Handy)', 'k9', .5)]),
 ]
 async def main():
     data = []
@@ -27,10 +27,10 @@ async def main():
                 await pg.goto(f'http://localhost:{PORT}/{url}', wait_until='networkidle'); await pg.wait_for_timeout(1500)
                 await pg.evaluate("document.querySelector('.demo-hinweis')&&document.querySelector('.demo-hinweis').remove()")
                 for i, (name, sid, t) in enumerate(panels):
-                    await pg.evaluate(f"(()=>{{const s=document.getElementById('{sid}');const st=s.classList.contains('stage');scrollTo(0,st?s.offsetTop+(s.offsetHeight-innerHeight)*{t}:s.offsetTop+s.offsetHeight*{t}-innerHeight*0.2)}})()")
+                    await pg.evaluate(f"(()=>{{const s=document.getElementById('{sid}');const st=s.classList.contains('stage');scrollTo(0,s.offsetTop+Math.max(0,s.offsetHeight-innerHeight)*{t})}})()")
                     await pg.wait_for_timeout(600)
-                    if not mob: await pg.mouse.move(w*0.66, h*0.45); await pg.wait_for_timeout(300); await pg.mouse.move(w*0.66+3, h*0.45+3)
-                    await pg.wait_for_timeout(1400)
+                    if not mob and sid == 'k1': await pg.mouse.move(w*0.66, h*0.45); await pg.wait_for_timeout(300); await pg.mouse.move(w*0.7, h*0.55)
+                    await pg.wait_for_timeout(4200 if sid in ('k4', 'k9') else 1600)
                     await pg.screenshot(path=f'{OUT}/{key}-{i+1}-{tag}.jpg', type='jpeg', quality=80)
                 await pg.close()
             data.append({'seite': key, 'url': url, 'panels': [n for n, _, _ in panels]})

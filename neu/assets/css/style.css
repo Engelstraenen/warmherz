@@ -254,3 +254,201 @@ textarea{min-height:110px;resize:vertical}
 @media (max-width:760px){.wb-schalter{margin-right:0}.kap,.flaeche-kap,.u-teil,.fuss{padding-right:calc(var(--pad) + 40px)}}
 @media (max-height:500px){.skala .punkt{display:none}.skala{height:60vh}.wb-schalter{width:44px;height:44px}}
 .kap#k5 .text{position:sticky;top:0;padding-bottom:40px}
+
+/* =========================================================
+   UPGRADE 27.11.2026: jedes Kapitel eigene Mechanik, Linse nur im Einstieg
+   ========================================================= */
+.wb-schalter{display:none!important}
+/* Übergänge */
+.szene.kommt{z-index:2;clip-path:none}
+.szene.kommt[data-ein=portal]{clip-path:circle(var(--pr,0px) at var(--px,50%) var(--py,50%))}
+.szene.kommt[data-ein=wisch]{clip-path:inset(0 calc(100% - var(--q,0%)) 0 0)}
+.szene.kommt[data-ein=fade],.szene.kommt[data-ein=zoom]{opacity:0}
+.szene{will-change:transform}
+.wischlinie{position:absolute;top:0;bottom:0;left:0;width:3px;margin-left:-1.5px;z-index:4;background:var(--or);box-shadow:0 0 30px 6px rgba(var(--or-rgb),.55);opacity:0;pointer-events:none}
+.wischlinie.an{opacity:1}
+/* Push-in beim Scrollen */
+.szene[data-push] .foto{transform:scale(calc(1 + var(--p,0) * .2));transform-origin:55% 45%}
+/* Flächen ohne Foto */
+.szene .flaeche.raster-bg{background:radial-gradient(circle at 70% 45%,rgba(var(--or-rgb),.09),transparent 55%),linear-gradient(rgba(var(--ink-rgb),.045) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(var(--ink-rgb),.045) 1px,transparent 1px) 0 0/40px 40px,var(--bg)}
+.szene .flaeche.glut{background:radial-gradient(ellipse at 75% 110%,rgba(255,106,0,.28),transparent 55%),radial-gradient(circle at 20% 0%,rgba(59,26,138,.35),transparent 50%),var(--bg)}
+.szene.flach::after{display:none}
+
+/* K1: Leck-Spiel kompakt */
+.leck-box{display:grid;gap:12px;max-width:460px}
+.leck-chips{display:flex;flex-wrap:wrap;gap:8px}
+.leck-chips span{font:500 14px var(--head);padding:7px 12px;border-radius:999px;background:rgba(var(--or-rgb),.14);border:1px solid rgba(var(--or-rgb),.45);animation:chip .5s cubic-bezier(.2,.7,.2,1)}
+.leck-chips b{color:var(--or)}
+@keyframes chip{from{opacity:0;transform:translateY(10px) scale(.9)}}
+.lecks{font-size:16px}
+.lecks i{width:16px;height:16px}
+
+/* K2: Fakten fliegen nacheinander rein */
+.kap .text.klebt{position:sticky;top:0;padding-bottom:40px}
+.fakten-flug{display:grid;gap:6px}
+.fakten-flug div{display:flex;align-items:baseline;gap:16px;opacity:0;transform:translateX(-60px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.fakten-flug div.an{opacity:1;transform:none}
+.fakten-flug b{font:700 clamp(48px,7vw,104px)/1 var(--head);color:var(--or);letter-spacing:-.03em;white-space:nowrap}
+.fakten-flug span{font:500 16px var(--head);color:rgba(var(--ink-rgb),.85)}
+
+/* K3: Wärmebild-Wisch nach Heizungsalter */
+.szene.wisch .waerme{clip-path:inset(0 calc(100% - var(--w,50%)) 0 0)!important}
+.szene.wisch .kante{position:absolute;top:0;bottom:0;left:var(--w,50%);width:3px;margin-left:-1.5px;background:var(--or);box-shadow:0 0 28px 5px rgba(var(--or-rgb),.5);z-index:2}
+.alter{display:grid;gap:6px;max-width:480px}
+.alter label{font:500 14px var(--head);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.alter output{font:700 clamp(64px,9vw,128px)/.95 var(--head);color:var(--or);letter-spacing:-.04em}
+.alter .jahre{display:flex;justify-content:space-between;font:500 14px var(--head);color:var(--mute)}
+.alter .jahre #heiz-jahr{color:var(--ink)}
+.alter p{font:500 18px/1.4 var(--head)!important;color:var(--ink)!important}
+input[type=range].heiss,.alter input[type=range],.cop input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+.alter input[type=range]::-webkit-slider-runnable-track,.cop input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--t1),var(--t2),var(--t3),var(--t4),var(--t5))}
+.alter input[type=range]::-moz-range-track,.cop input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--t1),var(--t2),var(--t3),var(--t4),var(--t5))}
+.alter input[type=range]::-webkit-slider-thumb,.cop input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--or),0 4px 14px rgba(0,0,0,.4)}
+.alter input[type=range]::-moz-range-thumb,.cop input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--or)}
+.alter input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--t5),var(--t4),var(--t3),var(--t2),var(--t1))}
+.alter input[type=range]::-moz-range-track{background:linear-gradient(90deg,var(--t5),var(--t4),var(--t3),var(--t2),var(--t1))}
+
+/* K4: Haus als Wärmebild-Grafik */
+.haus-kap{min-height:190vh;padding-right:calc(var(--pad) + var(--nav-w))}
+.haus-buehne{position:sticky;top:0;min-height:100vh;display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:clamp(20px,4vw,60px);align-items:center;padding:96px 0 40px}
+.haus-steuer{display:grid;gap:16px}
+.haus-steuer .feld label{display:flex;justify-content:space-between;align-items:baseline}
+.haus-steuer .feld label output{font:700 20px var(--head);color:var(--or);text-transform:none;letter-spacing:0}
+.hl-ergebnis{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.haus{position:relative;width:100%;max-width:720px;aspect-ratio:600/560;justify-self:center;margin:0}
+.haus svg,.haus canvas{position:absolute;inset:0;width:100%;height:100%}
+.haus canvas{z-index:2;pointer-events:none}
+.haus .raum rect{fill:#3b1a8a;transition:fill .8s cubic-bezier(.2,.7,.2,1);stroke:none}
+.haus .raum text{fill:var(--ink);font:700 26px var(--head);text-anchor:middle;transition:fill .5s}
+.haus .raum text.w{font-weight:500;font-size:24px;opacity:.92}
+.haus .raum.hell text{fill:var(--bg)}
+.haus .linien path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.6,0,.2,1)}
+.haus .linien path.boden{stroke:rgba(var(--ink-rgb),.35);stroke-width:2}
+.haus .linien path.keller{stroke:rgba(var(--ink-rgb),.5);stroke-dasharray:1;stroke-width:3}
+.haus.da .linien path{stroke-dashoffset:0}
+.haus .raeume{opacity:0;transition:opacity 1s .9s}
+.haus.da .raeume{opacity:1}
+.haus .keller-t{fill:var(--mute);font:500 24px var(--head);text-anchor:middle}
+
+/* K5: Film-Schritte groß */
+.film-schritte{list-style:none;display:grid;gap:6px}
+.film-schritte li{display:flex;gap:16px;align-items:center;font:700 clamp(22px,2.4vw,34px) var(--head);opacity:.28;transform:translateX(0);transition:opacity .4s,transform .4s}
+.film-schritte li b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid currentColor;font-size:18px;flex:none}
+.film-schritte li.an{opacity:1;transform:translateX(10px)}
+.film-schritte li.an b{background:var(--or);color:var(--on-or);border-color:var(--or)}
+
+/* K6: Wärme-Blöcke */
+.cop{display:grid;gap:10px;max-width:500px}
+.cop-kopf{display:flex;justify-content:space-between;align-items:baseline}
+.cop-kopf label{font:500 14px var(--head);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.cop-kopf output{font:700 clamp(40px,5vw,64px)/1 var(--head);color:var(--ink)}
+.cop-reihe{display:flex;align-items:center;gap:12px}
+.cop .strom{display:grid;place-items:center;width:62px;height:62px;flex:none;border-radius:10px;background:rgba(var(--ink-rgb),.14);font:700 14px/1.1 var(--head);text-align:center}
+.cop .pfeil{font:700 24px var(--head);color:var(--mute)}
+.cop .bloecke{display:flex;gap:6px;flex-wrap:wrap}
+.cop .bloecke i{position:relative;width:46px;height:62px;border-radius:10px;background:rgba(var(--ink-rgb),.08);overflow:hidden}
+.cop .bloecke i::after{content:"";position:absolute;inset:0;transform-origin:bottom;transform:scaleY(var(--f,0));background:linear-gradient(0deg,var(--t3),var(--t4));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cop-satz{font:500 19px var(--head)!important;color:var(--ink)!important}
+.cop-satz b{font-size:30px}
+.cop .live{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(var(--or-rgb),.6);background:transparent;color:var(--or);font:700 14px var(--head);cursor:pointer;margin-right:6px}
+
+/* Förderung: Thermometer */
+.foerder-kap{min-height:170vh}
+.foerder-buehne{position:sticky;top:0;min-height:100vh;display:grid;grid-template-columns:minmax(300px,520px) 1fr;grid-template-areas:"t w" "q q";gap:10px clamp(20px,4vw,64px);align-items:center;align-content:center;padding:96px 0 30px}
+.foerder-text{grid-area:t;display:grid;gap:14px}
+.foerder-text .unter{font:500 15px var(--head)!important;color:var(--mute)!important;margin-top:-6px}
+.foerder-regler{display:grid;gap:14px}
+.foerder-regler .feld label{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.foerder-regler .feld label output{font:700 20px var(--head);color:var(--or);text-transform:none;letter-spacing:0}
+.foerder-quelle{grid-area:q}
+.countdown div{min-width:68px;padding:10px;border-radius:12px;background:rgba(var(--ink-rgb),.07)}
+.countdown b{font-variant-numeric:tabular-nums}
+.thermo-wrap{grid-area:w;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;gap:14px 24px;align-items:center;justify-self:center}
+.thermo{grid-row:1/4;height:min(68vh,560px);width:auto;overflow:visible}
+.thermo .rohr{fill:rgba(var(--ink-rgb),.07);stroke:rgba(var(--ink-rgb),.35);stroke-width:2}
+.thermo .kugel{fill:var(--t3);stroke:rgba(var(--ink-rgb),.35);stroke-width:2;filter:drop-shadow(0 0 22px rgba(255,106,0,.6))}
+.thermo #th-g{fill:var(--t3)}.thermo #th-k{fill:var(--t4)}.thermo #th-e{fill:var(--t5)}
+.thermo .striche line{stroke:rgba(var(--ink-rgb),.5);stroke-width:2}
+.thermo .striche text{fill:var(--mute);font:500 22px var(--head)}
+.thermo-legende{list-style:none;display:grid;gap:8px}
+.thermo-legende li{display:grid;grid-template-columns:16px 1fr auto;gap:10px;align-items:center;font:500 16px var(--head);transition:opacity .4s}
+.thermo-legende li i{width:16px;height:16px;border-radius:4px}
+.thermo-legende li.g i{background:var(--t3)}.thermo-legende li.k i{background:var(--t4)}.thermo-legende li.e i{background:var(--t5)}
+.thermo-legende li.leer{opacity:.35}
+.thermo-legende li b{color:var(--or)}
+.thermo-legende li.deckel{display:block;color:var(--mute);font-size:14px}
+.thermo-zahl{display:grid;gap:4px}
+.kostenbalken{position:relative;height:46px;border-radius:12px;background:rgba(var(--ink-rgb),.1);overflow:hidden;min-width:240px}
+.kostenbalken i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--t3),var(--t4));transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.kostenbalken span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:500 15px var(--head);white-space:nowrap}
+.kostenbalken span b{font-size:18px}
+
+/* K7: geteiltes Bild */
+.szene.teilung .waerme{clip-path:inset(0 0 0 var(--s,60%))!important}
+.szene.teilung .teiler{position:absolute;top:0;bottom:0;left:var(--s,60%);width:3px;margin-left:-1.5px;background:var(--ink);z-index:2;display:flex;align-items:center;justify-content:center}
+.szene.teilung .teiler b{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--or);color:var(--on-or);font:700 22px var(--head);flex:none;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.szene.teilung .teiler span{position:absolute;top:96px;font:500 14px var(--head);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:8px;background:rgba(var(--bg-rgb),.75);white-space:nowrap}
+.szene.teilung .teiler span:first-child{right:14px}.szene.teilung .teiler span:last-child{left:14px}
+.teil-kap{cursor:ew-resize}
+.teil-kap .text{pointer-events:none}.teil-kap .text a{pointer-events:auto}
+
+/* K8: Kinetik größer */
+.kinetik span{font-size:clamp(48px,9vw,140px)}
+.stimmen-box{display:grid;gap:12px}
+
+/* K9: Fotos fliegen ins Handy */
+.flug-feld{position:relative;min-height:600px;display:grid;place-items:center}
+.flug{position:absolute;width:150px;border-radius:14px;overflow:hidden;background:var(--bg2);box-shadow:0 20px 40px rgba(0,0,0,.45);z-index:2;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.flug img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.flug span{display:block;padding:6px 10px;font:500 14px var(--head)}
+.flug.f1{left:0;top:40px;transform:rotate(-8deg)}
+.flug.f2{right:0;top:120px;transform:rotate(7deg)}
+.flug.f3{left:20px;bottom:40px;transform:rotate(5deg)}
+#k9[data-n="1"] .flug.f1,#k9[data-n="2"] .flug.f1,#k9[data-n="3"] .flug.f1{transform:translate(110px,170px) scale(.35);opacity:0}
+#k9[data-n="2"] .flug.f2,#k9[data-n="3"] .flug.f2{transform:translate(-110px,110px) scale(.35);opacity:0}
+#k9[data-n="3"] .flug.f3{transform:translate(110px,-60px) scale(.35);opacity:0}
+.handy{width:min(300px,80%)}
+.handy .inhalt{padding:26px 18px;gap:14px}
+.handy-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.handy-fotos i{aspect-ratio:1;border-radius:10px;border:1.5px dashed rgba(var(--ink-rgb),.3);background-size:cover;background-position:center;transition:border-color .4s,background-color .4s}
+#k9[data-n="1"] .handy-fotos i:nth-child(1),#k9[data-n="2"] .handy-fotos i:nth-child(-n+2),#k9[data-n="3"] .handy-fotos i{border:2px solid var(--or);background-color:rgba(var(--or-rgb),.35)}
+.handy-status{font:500 15px var(--head)}
+.handy-status b{color:var(--or);font-size:22px}
+
+@media (max-width:900px){
+  .haus-buehne,.foerder-buehne{position:relative;grid-template-columns:1fr;grid-template-areas:"t" "w" "q";min-height:0;padding:90px 0 60px}
+  .haus-kap,.foerder-kap{min-height:0}
+  .haus{max-width:520px}
+  .thermo-wrap{grid-template-columns:auto 1fr;justify-self:stretch}
+  .thermo{height:380px}
+}
+@media (max-width:760px){
+  .fakten-flug b{font-size:clamp(44px,13vw,64px)}
+  .alter output{font-size:72px}
+  .kinetik span{font-size:clamp(44px,13vw,64px)}
+  .cop .bloecke i{width:34px;height:50px}.cop .strom{width:52px;height:50px;font-size:14px}
+  .flug-feld{min-height:520px}.flug{width:120px}
+  .szene.teilung .teiler span{top:80px}
+  .film-schritte li{font-size:22px}
+  .kostenbalken span{font-size:14px}
+  .thermo{height:320px}
+  .countdown div{min-width:58px;padding:8px}
+  .countdown b{font-size:26px}
+}
+@media (max-width:760px){
+  .linse-tipp{top:76px;bottom:auto;font-size:14px;max-width:calc(100% - 32px);text-align:center}
+  .cop .bloecke{gap:4px;flex-wrap:nowrap}.cop .bloecke i{width:26px;height:46px;border-radius:7px}.cop .strom{width:50px;height:46px;font-size:13px}.cop-reihe{gap:8px}
+  .flug{width:96px}.flug span{font-size:14px;padding:4px 8px}
+  .flug.f1{left:-6px;top:10px}.flug.f2{right:-6px;top:60px}.flug.f3{left:-6px;bottom:10px}
+  .haus .raum text{font-size:28px}.haus .raum text.w{font-size:26px}.haus .keller-t{font-size:28px}
+}
+body:not([data-kap=k1]) .linse-tipp{opacity:0!important;pointer-events:none}
+.kinetik span{font-size:clamp(44px,7.4vw,112px);white-space:nowrap}
+
+.szene.teilung>span{position:absolute;top:84px;z-index:3;font:500 14px var(--head);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:8px;background:rgba(var(--bg-rgb),.75)}
+.szene.teilung .tag-l{left:16px}.szene.teilung .tag-r{right:calc(var(--nav-w) + 40px)}
+@media (max-width:760px){.szene.teilung .tag-r{right:52px}}
+.cop .strom{font-size:14px!important}
+.stimme{transition:opacity .45s}.stimme.an{transition:opacity .45s .5s}
+.foerder-quelle .mehr{display:inline-flex;font-size:14px}
+.u-foerder{position:relative;min-height:0;padding:10px 0 0}
