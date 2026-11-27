@@ -40,13 +40,21 @@ def imgtag(name, alt):
     return f'<img src="assets/img/{name}-{ws[0]}.webp" srcset="{s}" sizes="(max-width:900px) 100vw, 50vw" alt="{alt}" loading="lazy" decoding="async">'
 
 
+def handy(name, v):
+    """Handy-Fassung: 1920 px (-m.mp4, aus 4K) vor alter 720P-Fassung (-720.mp4)."""
+    for s in ('-m', '-720'):
+        if os.path.exists(v.replace('.mp4', s + '.mp4')):
+            return f'assets/video/{name}{s}.mp4'
+    return f'assets/video/{name}.mp4'
+
+
 def film(name, poster):
     v = os.path.join(OUT, 'assets', 'video', name + '.mp4')
     if not os.path.exists(v):
         return img(poster, 'foto')
     ws = breiten(poster)
     pst = f' poster="assets/img/{poster}-{ws[0]}.webp"' if ws else ''
-    klein = f'assets/video/{name}-720.mp4' if os.path.exists(v.replace('.mp4', '-720.mp4')) else f'assets/video/{name}.mp4'
+    klein = handy(name, v)
     return (f'<video class="foto" muted playsinline preload="auto"{pst} data-gross="assets/video/{name}.mp4" data-klein="{klein}">'
             f'<source src="{klein}" media="(max-width: 800px)"><source src="assets/video/{name}.mp4"></video>')
 
@@ -57,7 +65,7 @@ def loop(name, poster):
         return img(poster, 'foto')
     ws = breiten(poster)
     pst = f' poster="assets/img/{poster}-{ws[0]}.webp"' if ws else ''
-    klein = f'assets/video/{name}-720.mp4' if os.path.exists(v.replace('.mp4', '-720.mp4')) else f'assets/video/{name}.mp4'
+    klein = handy(name, v)
     return (f'<video class="foto" muted playsinline loop autoplay preload="metadata"{pst}>'
             f'<source src="{klein}" media="(max-width: 800px)"><source src="assets/video/{name}.mp4"></video>')
 

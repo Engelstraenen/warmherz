@@ -16,6 +16,7 @@ Gilt zusätzlich zur globalen Masterfile (~/.claude/CLAUDE.md).
 - Online: tools/publish3.sh "Text" → Repo https://github.com/Engelstraenen/warmherz-site, Seite https://engelstraenen.github.io/warmherz-site/ (gh-pages per commit-tree aus main:neu).
 - Drehbuch konzepte/v3/drehbuch.md, Daten konzepte/v3/daten.md, Bild-Jobs konzepte/v3/bild-jobs.json, Film-Prompts konzepte/v3/film-prompts.md.
 - Alte Seite (site/, Repo warmherz) bleibt unverändert online, bis Eugen V3 abnimmt.
+- FILME 4K (Eugen 27.11.2026, immer): 720P-Rohfilme assets-roh/video/<n>.mp4 → tools/upscale4k.sh f1 f2 f3 (Real-ESRGAN x2plus, ~/Library/Caches/video-upscale, → assets-roh/video/4k/) → tools/vid4k.sh <n> scroll|loop (Desktop 3840, Handy <n>-m.mp4 1920) → build3.py.
 - UPGRADE 27.11.2026 (Eugen-Kritik: Infrarot überall, Regler ohne Wirkung, zu viel Text, repetitiv): Linse NUR im Einstieg k1 (und Unterseiten-Hero b1), jedes Kapitel eigene Mechanik + eigener Übergang (data-ueber zoom/wisch/portal/fade in linse.js), Regler müssen sichtbar etwas verändern (Haus-Grafik, Wärmebild-Wisch, Wärme-Blöcke, Thermometer), Text = Überschrift + 1 Zeile. Filme F1 Umbau, F2 Team (Loop), F3 Wärmepumpe (Scroll). Platzhalter {{loop:NAME:POSTER}} in build3.py.
 
 ## 2. Qualitätsanspruch & Referenzen
